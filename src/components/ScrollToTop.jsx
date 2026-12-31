@@ -1,0 +1,3 @@
+import { useEffect,useState } from "react";
+import { ArrowUp } from "lucide-react";
+export default function ScrollToTop(){const [show,setShow]=useState(false);useEffect(()=>{const fn=()=>setShow(window.scrollY>500);window.addEventListener("scroll",fn,{passive:true});return()=>window.removeEventListener("scroll",fn)},[]);return show?<button onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} aria-label="Scroll to top" className="fixed bottom-5 right-5 z-40 grid h-11 w-11 place-items-center rounded-full bg-[#c6a45b] text-[#0b2145] shadow-lg hover:bg-[#e8ce8a]"><ArrowUp size={19}/></button>:null}
