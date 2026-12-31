@@ -1,2 +1,28 @@
+import { useState } from "react";
 import { siteInfo } from "../data/siteInfo";
-export default function Leadership(){return <section className="bg-white py-20 sm:py-24"><div className="mx-auto max-w-5xl px-5 lg:px-8"><div className="relative overflow-hidden rounded-[1.8rem] bg-[#0b2145] px-7 py-12 text-center text-white sm:px-14 sm:py-16"><div className="absolute -left-20 -top-28 h-72 w-72 rounded-full border border-white/10"/><div className="absolute -bottom-36 -right-16 h-80 w-80 rounded-full border border-[#d6ae57]/20"/><div className="relative mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full border border-[#d6ae57]/40 bg-white/5 text-[#e4c477]"><span className="text-2xl font-black">S</span></div><p className="relative text-[10px] font-extrabold tracking-[.3em] text-[#d6ae57]">LEADERSHIP</p><h2 className="relative mt-3 font-[Manrope] text-3xl font-extrabold sm:text-5xl">{siteInfo.founder}</h2><p className="relative mt-3 text-xs font-bold tracking-[.22em] text-blue-200">CEO & FOUNDER · DELTA GROUP LTD.</p><div className="relative mx-auto my-7 h-px w-16 bg-[#d6ae57]"/><p className="relative mx-auto max-w-xl text-sm leading-7 text-blue-100/70">A vision to bring diverse services and opportunities together under one group.</p><p className="relative mt-5 text-xs text-blue-100/40">Founder portrait can be added when an approved photograph is available.</p></div></div></section>}
+
+// CEO-এর ছবি এই নামে রাখুন: public/images/ceo.webp
+export default function Leadership() {
+  const [missing, setMissing] = useState(false);
+  return (
+    <section id="leadership" className="bg-white py-20 sm:py-24">
+      <div className="mx-auto max-w-5xl px-5 lg:px-8">
+        <div className="grid overflow-hidden rounded-[1.8rem] bg-[#0b2145] text-white border border-[#d6ae57]/30 bg-white md:grid-cols-[.85fr_1.15fr]">
+          <div className="relative aspect-[36/41] self-end bg-white md:self-center">
+            {missing ? (
+              <div className="absolute inset-0 grid place-items-center font-[Manrope] text-7xl font-extrabold text-[#e4c477]">SA</div>
+            ) : (
+              <img src="/images/ceo.webp" alt={siteInfo.founder} onError={() => setMissing(true)} className="absolute inset-0 h-full w-full object-cover object-top" />
+            )}
+          </div>
+          <div className="flex flex-col justify-center bg-[#0b2145] p-8 sm:p-14">
+            <h2 className="font-[Manrope] text-3xl font-extrabold sm:text-5xl">{siteInfo.founder}</h2>
+            <p className="mt-3 text-sm font-bold text-[#d6ae57]">CEO &amp; Founder, {siteInfo.name}</p>
+            <div className="my-7 h-px w-16 bg-[#d6ae57]" />
+            <p className="max-w-md text-base leading-8 text-blue-100/75">A vision to bring diverse services and opportunities together under one group.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
