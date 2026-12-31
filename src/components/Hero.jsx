@@ -1,2 +1,21 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-export default function Hero(){return <section id="home" className="hero-section relative isolate overflow-hidden text-white"><div className="hero-grid absolute inset-0"/><div className="hero-orb absolute -right-40 -top-48 h-[620px] w-[620px] rounded-full border border-blue-200/10"/><div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-12 text-center lg:grid-cols-[1.05fr_.95fr] lg:py-20 lg:text-left lg:px-8"><div><h1 className="font-[Manrope] text-[clamp(2.8rem,7.5vw,6rem)] font-extrabold leading-none tracking-tight"><span className="block">Delta</span><span className="gold-text block">GROUP Ltd.</span></h1><p className="mt-5 text-sm font-bold text-[#d6ae57] sm:text-lg">One Group. Many Possibilities.</p><div className="mx-auto my-8 h-px lg:mx-0 w-28 bg-gradient-to-r from-transparent via-[#d6ae57] to-transparent"/><h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Building possibilities across industries</h2><p className="mx-auto mt-5 max-w-xl lg:mx-0 text-sm leading-8 text-blue-100/70 sm:text-base">Education, technology, healthcare, commerce, transportation and social development — bringing diverse initiatives together under one vision.</p><div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"><a href="#companies" className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#e8ce8a] to-[#c6a45b] px-7 py-4 text-xs font-extrabold text-[#10213d] sm:w-auto">EXPLORE OUR COMPANIES <ArrowUpRight size={17}/></a><a href="#about" className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-4 text-xs font-bold sm:w-auto">DISCOVER DELTA GROUP <ArrowRight size={16}/></a></div></div><img src="/images/hero.webp" width="1200" height="796" alt="Delta Group: education, healthcare, agriculture and transport" className="mx-auto h-auto w-full max-w-2xl object-contain drop-shadow-2xl"/></div></section>}
+import { ArrowUpRight } from "lucide-react";
+
+export default function Hero() {
+  return (
+    <section id="home" className="relative isolate flex min-h-[calc(100svh-76px)] items-center justify-center overflow-hidden bg-[#061329] text-center text-white">
+      <picture>
+        <source media="(max-width: 767px)" srcSet="/images/hero-mobile.webp" />
+        <img src="/images/hero.webp" alt="Delta Group business initiatives" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      </picture>
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#061329]/70 via-[#061329]/60 to-[#061329]/85" />
+      <div className="px-4 py-16">
+        <h1 className="font-[Manrope] font-extrabold leading-none drop-shadow-2xl">
+          <span className="block text-[clamp(4.5rem,18vw,11rem)]">Delta</span>
+          <span className="gold-text block text-[clamp(2.6rem,11vw,6.5rem)]">GROUP Ltd.</span>
+        </h1>
+        <p className="mt-6 text-base font-bold sm:text-2xl">One Group. Many Possibilities.</p>
+        <a href="#companies" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#e8ce8a] px-7 py-4 text-sm font-extrabold text-[#10213d]">Explore our companies <ArrowUpRight size={17} /></a>
+      </div>
+    </section>
+  );
+}
